@@ -284,8 +284,8 @@ data:
       };
 
     # e2_agent disabled - uncomment to enable FlexRIC connectivity
-    # e2_agent :
-    #   {
-    #     near_ric_ip_addr = "@FLEXRIC_IP@";
-    #     sm_dir = "/usr/local/lib/flexric/";
-    #   };
+    e2_agent :
+       {
+         near_ric_ip_addr = "@FLEXRIC_IP@";
+         sm_dir = "/usr/local/lib/flexric/";
+       };

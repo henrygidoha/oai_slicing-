@@ -36,8 +36,8 @@ config:
   fullImsi: "001010000000102"       # UE2 for Slice2
   fullKey: "fec86ba6eb707ed08905757b1bb44b8f" 
   opc: "C42449363BBAD02B66D16BC975D77CC1"
-  dnn: "slice2"                # DNN for slice 2
-  sst: 2                       # SST=2 for uRLLC slice
+  dnn: "slice1"                # DNN for slice 2
+  sst: 1                       # SST=2 for uRLLC slice
   sd: 1                        # SD=1 for slice 2 (integer)
   usrp: "rfsim"            # allowed rfsim, b2xx, n3xx, x3xx
   useAdditionalOptions: "--sa --rfsim -r 106 --numerology 1 -C 3619200000 --nokrnmod --log_config.global_log_options level,nocolor,time"

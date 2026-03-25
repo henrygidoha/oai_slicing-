@@ -143,13 +143,13 @@ add_ue_subscribers() {
     # Session Management
     kubectl exec -n $NAMESPACE "$mysql_pod" -- mysql -u test -ptest oai_db -e "
     REPLACE INTO SessionManagementSubscriptionData (ueid, servingPlmnid, singleNssai, dnnConfigurations)
-    VALUES ('001010000000102', '00101', '{\"sst\": 2, \"sd\": \"1\"}', '{\"slice2\":{\"pduSessionTypes\":{\"defaultSessionType\": \"IPV4\"},\"sscModes\": {\"defaultSscMode\": \"SSC_MODE_1\"},\"5gQosProfile\": {\"5qi\": 1,\"arp\":{\"priorityLevel\": 8,\"preemptCap\": \"NOT_PREEMPT\",\"preemptVuln\":\"NOT_PREEMPTABLE\"},\"priorityLevel\":1},\"sessionAmbr\":{\"uplink\":\"500Mbps\", \"downlink\":\"500Mbps\"},\"staticIpAddress\":[{\"ipv4Addr\": \"12.2.1.102\"}]}}');
+    VALUES ('001010000000102', '00101', '{\"sst\": 1, \"sd\": \"1\"}', '{\"slice1\":{\"pduSessionTypes\":{\"defaultSessionType\": \"IPV4\"},\"sscModes\": {\"defaultSscMode\": \"SSC_MODE_1\"},\"5gQosProfile\": {\"5qi\": 1,\"arp\":{\"priorityLevel\": 8,\"preemptCap\": \"NOT_PREEMPT\",\"preemptVuln\":\"NOT_PREEMPTABLE\"},\"priorityLevel\":1},\"sessionAmbr\":{\"uplink\":\"500Mbps\", \"downlink\":\"500Mbps\"},\"staticIpAddress\":[{\"ipv4Addr\": \"12.1.1.102\"}]}}');
     " 2>/dev/null || log_warning "UE2 session insert failed"
     
     # Access and Mobility
     kubectl exec -n $NAMESPACE "$mysql_pod" -- mysql -u test -ptest oai_db -e "
     REPLACE INTO AccessAndMobilitySubscriptionData (ueid, servingPlmnid, subscribedUeAmbr, nssai)
-    VALUES ('001010000000102', '00101', '{\"uplink\":\"500Mbps\",\"downlink\":\"1000Mbps\"}', '{\"defaultSingleNssais\":[{\"sst\":2,\"sd\":\"1\"}],\"singleNssais\":[]}');
+    VALUES ('001010000000102', '00101', '{\"uplink\":\"500Mbps\",\"downlink\":\"1000Mbps\"}', '{\"defaultSingleNssais\":[{\"sst\":1,\"sd\":\"1\"}],\"singleNssais\":[]}');
     " 2>/dev/null || log_warning "UE2 access insert failed"
     
     log_success "UE subscribers added successfully"
